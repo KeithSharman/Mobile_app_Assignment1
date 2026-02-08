@@ -55,36 +55,48 @@ function Footer() {
 
 function Header({ title }: { title: string }) {
   return (
-    <View style={header.sub}>
-      <Text style={header.side}>{"<"}</Text>
-      <Text style={header.header}>{title}</Text>
-      <Text style={header.sub}>Posts</Text>
+    <View style={header.wrapper}>
+      <Text style={header.left}>{"<"}</Text>
+      <View style={header.centerColumn}>
+        <Text style={header.title}>{title}</Text>
+        <Text style={header.posts}>Posts</Text>
+      </View>
+      <View style={header.rightPlaceholder} />
     </View>
   );
 }
 
 const header = StyleSheet.create({
-  header: {
+  wrapper: {
     flexDirection: "row",
     alignItems: "center",
-    textAlign: "center",
+    justifyContent: "space-between",
     paddingVertical: 6,
-    color: "gray",
-    fontWeight: "700",
   },
-  side: {
-    fontWeight: "400",
-    fontSize: 40,
+  left: {
+    width: 20,
+    fontWeight: "300",
+    fontSize: 60,
     color: "#111",
-    width: 50,
-    textAlign: "center",
+    textAlign: "left",
+    paddingLeft: 4,
   },
-  sub: {
-    fontSize: 16,
-    color: "#111",
-    fontWeight: "700",
-    textAlign: "center",
+  centerColumn: {
     flex: 1,
+    alignItems: "center",
+  },
+  title: {
+    fontSize: 16,
+    fontWeight: "700",
+    color: "#111",
+  },
+  posts: {
+    fontSize: 12,
+    color: "gray",
+    marginTop: 2,
+  },
+  rightPlaceholder: {
+    width: 50,
   },
 });
 
@@ -130,7 +142,6 @@ const postHeaderStyles = StyleSheet.create({
   },
   dots: {
     fontSize: 20,
-    color: "gray",
   },
 });
 
